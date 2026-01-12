@@ -1,0 +1,139 @@
+<edmx:Edmx xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Version="4.0">
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',
+    Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',
+    Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',
+    Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/sap/ZUI_FI_CUST_AGING/$metadata">
+        <edmx:Include Namespace="cds_zui_fi_cust_aging" Alias="Metadata"/>
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema xmlns="http://docs.oasis-open.org/odata/ns/edm" Namespace="local1">
+            <Annotations Target="Metadata.FI_CUST_AGING_SUM_V1Type">
+                <Annotation Term="UI.LineItem" >
+                    <Collection >
+                        <Record Type="UI.DataField" >
+                            <PropertyValue Property="Label" String="Company Code"/>
+                            <PropertyValue Property="Value" Path="CompanyCode" />
+                        </Record>
+                        <Record Type="UI.DataField" >
+                            <PropertyValue Property="Label" String="Customer Account Number"/>
+                            <PropertyValue Property="Value" Path="Customer" />
+                        </Record>
+                        <Record Type="UI.DataField" >
+                            <PropertyValue Property="Label" String="Account Name"/>
+                            <PropertyValue Property="Value" Path="PersonFullName" />
+                        </Record>
+                        <Record Type="UI.DataField" >
+                            <PropertyValue Property="Label" String="Payment Terms"/>
+                            <PropertyValue Property="Value" Path="PaymentTerms" />
+                        </Record>
+                        <Record Type="UI.DataField" >
+                            <PropertyValue Property="Label" String="Customer Class"/>
+                            <PropertyValue Property="Value" Path="CustomerAccountGroup" />
+                        </Record>
+                        <Record Type="UI.DataField" >
+                            <PropertyValue Property="Label" String="Items Not Due"/>
+                            <PropertyValue Property="Value" Path="ItemsNotDue" />
+                        </Record>
+                        <Record Type="UI.DataField" >
+                            <PropertyValue Property="Label" String="One Day to 30 Days"/>
+                            <PropertyValue Property="Value" Path="AgingBucket_1_30" />
+                        </Record>
+                        <Record Type="UI.DataField" >
+                            <PropertyValue Property="Label" String="31 Days to 60 Days"/>
+                            <PropertyValue Property="Value" Path="AgingBucket_31_60" />
+                        </Record>
+                        <Record Type="UI.DataField" >
+                            <PropertyValue Property="Label" String="61 Days to 90 Days"/>
+                            <PropertyValue Property="Value" Path="AgingBucket_61_90" />
+                        </Record>
+                        <Record Type="UI.DataField" >
+                            <PropertyValue Property="Label" String="91 Days to 120 Days"/>
+                            <PropertyValue Property="Value" Path="AgingBucket_91_120" />
+                        </Record>
+                        <Record Type="UI.DataField" >
+                            <PropertyValue Property="Label" String="121 Days to 150 Days"/>
+                            <PropertyValue Property="Value" Path="AgingBucket_121_150" />
+                        </Record>
+                        <Record Type="UI.DataField" >
+                            <PropertyValue Property="Label" String="151 Days to 180 Days"/>
+                            <PropertyValue Property="Value" Path="AgingBucket_151_180" />
+                        </Record>
+                        <Record Type="UI.DataField" >
+                            <PropertyValue Property="Label" String="181 Days and Above"/>
+                            <PropertyValue Property="Value" Path="AgingBucketover_181" />
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+
+            <Annotations Target="Metadata.zc_cds_fi_cust_againg_detailType" >
+                <Annotation Term="UI.LineItem" >
+                    <Collection >
+                        <Record Type="UI.DataField" >
+                            <PropertyValue Property="Label" String="Co Code"/>
+                            <PropertyValue Property="Value" Path="CompanyCode" />
+                        </Record>
+                        <Record Type="UI.DataField" >
+                            <PropertyValue Property="Label" String="Customer Account Number"/>
+                            <PropertyValue Property="Value" Path="Customer" />
+                        </Record>
+                        <Record Type="UI.DataField" >
+                            <PropertyValue Property="Label" String="Customer Name"/>
+                            <PropertyValue Property="Value" Path="PersonFullName" />
+                        </Record>
+                        <Record Type="UI.DataField" >
+                            <PropertyValue Property="Label" String="Customer PO"/>
+                            <PropertyValue Property="Value" Path="PurchasingDocument" />
+                        </Record>                    
+                        
+                        <Record Type="UI.DataField" >
+                            <PropertyValue Property="Label" String="Sales Order Number"/>
+                            <PropertyValue Property="Value" Path="BillingDocument" />
+                        </Record>
+                        <Record Type="UI.DataField" >
+                            <PropertyValue Property="Label" String="Reference"/>
+                            <PropertyValue Property="Value" Path="InvoiceReference" />
+                        </Record>
+                        <Record Type="UI.DataField" >
+                            <PropertyValue Property="Label" String="Document Type"/>
+                            <PropertyValue Property="Value" Path="AccountingDocumentType" />
+                        </Record>
+                        <Record Type="UI.DataField" >
+                            <PropertyValue Property="Label" String="Document Number"/>
+                            <PropertyValue Property="Value" Path="AccountingDocument" />
+                        </Record>
+                        <Record Type="UI.DataField" >
+                            <PropertyValue Property="Label" String="PostingDate"/>
+                            <PropertyValue Property="Value" Path="PostingDate" />
+                        </Record>
+                        <Record Type="UI.DataField" >
+                            <PropertyValue Property="Label" String="Net Due Date"/>
+                            <PropertyValue Property="Value" Path="NetDueDate" />
+                        </Record>
+                        <Record Type="UI.DataField" >
+                            <PropertyValue Property="Label" String="Invoice Gross Amount"/>
+                            <PropertyValue Property="Value" Path="AbsoluteAmountInCoCodeCrcy" />
+                        </Record>
+                        <Record Type="UI.DataField" >
+                            <PropertyValue Property="Label" String="Balance"/>
+                            <PropertyValue Property="Value" Path="Balance" />
+                        </Record>
+                        <Record Type="UI.DataField" >
+                            <PropertyValue Property="Label" String="Payment Terms"/>
+                            <PropertyValue Property="Value" Path="PaymentTerms" />
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

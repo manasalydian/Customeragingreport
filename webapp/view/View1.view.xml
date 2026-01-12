@@ -1,0 +1,332 @@
+<mvc:View xmlns:table="sap.ui.table" xmlns:smarttable="sap.ui.comp.smarttable" 
+    xmlns:smartfilterbar="sap.ui.comp.smartfilterbar" xmlns:f="sap.f" 
+    controllerName="customeragingreport.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:r="sap.ui.table.rowmodes">
+    <f:DynamicPage>
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="{i18n>title}"/>
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:header>
+            <f:DynamicPageHeader pinnable="true">    
+                <smartfilterbar:SmartFilterBar 
+                    id="idSmartFilterBar" 
+                    entitySet="zc_cds_fi_cust_againg_detail" 
+                    visible="true" 
+                    search="onPressGo">    
+                    <smartfilterbar:layoutData>
+                        <FlexItemData shrinkFactor="0"/>
+                    </smartfilterbar:layoutData>
+                    <smartfilterbar:controlConfiguration >
+                        <smartfilterbar:ControlConfiguration key="PostingDate" label="Open Key Date" />
+                        <smartfilterbar:ControlConfiguration key="CompanyCode" label="Company Code"/>
+                        <smartfilterbar:ControlConfiguration key="Customer" label="Customer"/>
+                    </smartfilterbar:controlConfiguration>
+                </smartfilterbar:SmartFilterBar>
+
+                <smartfilterbar:SmartFilterBar 
+                    id="idSmartFilterBarSummary" 
+                    entitySet="FI_CUST_AGING_SUM_V1" 
+                    visible="false">
+                </smartfilterbar:SmartFilterBar>
+
+                <RadioButtonGroup id="idRadioBtnGup" columns="2" select="onSelectTableTypeRBtn">
+                    <RadioButton text="Detail" selected="true"/>
+                    <RadioButton text="Summary"/>
+                </RadioButtonGroup>
+
+
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+            <VBox>                
+                <table:Table
+                    id="idGridTableDetail"
+                    rows="{/zc_cds_fi_cust_againg_detail}"
+                    selectionMode="None"
+                    enableBusyIndicator="true"
+                    visible="true"
+                    width="100%"
+                    rowMode="Fixed"
+                    class="sapUiSmallMarginTop sapUiSmallMarginBottom">
+                    <table:rowMode>
+                        <r:Fixed rowCount="10" />
+                    </table:rowMode>
+                    
+                    <table:extension>
+                        <OverflowToolbar>
+                         <Text id="idTableHeaderCount" text="Detail Records(0)" />
+                        <ToolbarSpacer/>
+                            <Button  icon="sap-icon://excel-attachment" press="onExport"/>
+                        </OverflowToolbar>
+                    </table:extension>
+                    
+                    <table:columns>
+                        <table:Column width="10rem" >
+                            <Label text="Company Code" />
+                            <table:template>
+                                <Text text="{CompanyCode}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column width="10rem" >
+                            <Label text="Customer Account Number" />
+                            <table:template>
+                                <Text text="{Customer}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column width="12rem" >
+                            <Label text="Account Name" />
+                            <table:template>
+                                <Text text="{PersonFullName}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column width="10rem" >
+                            <Label text="Customer PO" />
+                            <table:template>
+                                <Text text="{PurchasingDocument}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column width="10rem" >
+                            <Label text="Sales Order Number" />
+                            <table:template>
+                                <Text text="{BillingDocument}" />
+                            </table:template>
+                        </table:Column>
+                        
+                        <table:Column width="10rem" >
+                            <Label text="Reference" />
+                            <table:template>
+                                <Text text="{InvoiceReference}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column width="10rem" >
+                            <Label text="Document Type" />
+                            <table:template>
+                                <Text text="{AccountingDocumentType}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column width="10rem">
+                            <Label text="Document Number" />
+                            <table:template>
+                                <Text text="{AccountingDocument}" />
+                            </table:template>
+                        </table:Column>
+                        
+                        <table:Column width="10rem">
+                            <Label text="Posting Date" />
+                            <table:template>
+                                <Text text="{path: 'PostingDate', type: 'sap.ui.model.type.Date', 
+                                formatOptions: { style: 'medium' }}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column width="10rem" >
+                            <Label text="Net Due Date" />
+                            <table:template>
+                                <Text text="{path: 'NetDueDate', type: 'sap.ui.model.type.Date', 
+                                formatOptions: { style: 'medium' }}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column width="10rem" hAlign="End">
+                            <Label text="Invoice Gross Amount" />
+                            <table:template>
+                                <Text text="{ 
+                                        parts: [
+                                            { path: 'AmountInCompanyCodeCurrency' },
+                                            { path: 'CompanyCodeCurrency' }
+                                        ],
+                                        formatter: '.invoiceFormatter'
+                                    }" />
+                            </table:template>
+                        </table:Column>
+
+                         <table:Column width="10rem" hAlign="End">
+                            <Label text="Balance" />
+                            <table:template>
+                                <Text 
+                                    text="{
+                                        parts: [
+                                            { path: 'Balance' },
+                                            { path: 'CompanyCodeCurrency' }
+                                        ],
+                                        formatter: '.invoiceFormatter'
+                                    }" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column width="10rem" >
+                            <Label text="Payment Terms" />
+                            <table:template>
+                                <Text text="{PaymentTerms}" />
+                            </table:template>
+                        </table:Column>
+                    </table:columns>   
+                    <table:footer>
+                        <Toolbar>
+                        <ToolbarSpacer />
+                            <Text id="idAmtTotal" text="Total Amount: 0" />
+                            
+                            <Text id="idQtyTotal" text="Total Balance: 0" />
+                        </Toolbar>
+                    </table:footer>
+                </table:Table>
+
+            
+                <table:Table
+                    id="idGridTableSummary"
+                    selectionMode="None"
+                    enableColumnReordering="true"
+                    enableColumnFreeze="true"
+                    alternateRowColors="true"
+                    enableBusyIndicator="true"
+                    visible="false"
+                    rowMode="Fixed"
+                    width="100%"
+                    class="sapUiSmallMarginTop sapUiSmallMarginBottom"
+                    rows="{summaryModel>/results}">
+
+                    <table:rowMode>
+                        <r:Fixed rowCount="10" />
+                    </table:rowMode>
+
+                    <table:extension>
+                        <OverflowToolbar>
+                         <Title id="idTableHeaderCountSummary" text="Summary Records (0)" />
+                        <ToolbarSpacer/>
+                            <Button  icon="sap-icon://excel-attachment" press="onExport"/>
+                        </OverflowToolbar>
+                    </table:extension>
+
+                    <table:columns>
+
+                        <table:Column width="10rem">
+                            <Label text="Company Code" />
+                            <table:template>
+                                <Text text="{summaryModel>CompanyCode}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column width="12rem">
+                            <Label text="Customer Account Number" />
+                            <table:template>
+                                <Text text="{summaryModel>Customer}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column width="15rem">
+                            <Label text="Account Name" />
+                            <table:template>
+                                <Text text="{summaryModel>PersonFullName}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column width="10rem">
+                            <Label text="Payment Terms" />
+                            <table:template>
+                                <Text text="{summaryModel>PaymentTerms}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column width="12rem">
+                            <Label text="Customer Class" />
+                            <table:template>
+                                <Text text="{summaryModel>CustomerAccountGroup}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column width="10rem" >
+                            <Label text="Total" />
+                            <table:template>
+                                <Text text="{path: 'summaryModel>AgingTotal',
+                                    formatter: '.formatNumberIN'}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column width="10rem" >
+                            <Label text="Items Not Due" />
+                            <table:template>
+                                <Text text="{path: 'summaryModel>ItemsNotDue',
+                                    formatter: '.formatNumberIN'}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column width="10rem" >
+                            <Label text="One Day to 30 Days" />
+                            <table:template>
+                                <Text text="{path: 'summaryModel>AgingBucket_1_30',
+                                    formatter: '.formatNumberIN'}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column width="10rem" >
+                            <Label text="31 Days to 60 Days" />
+                            <table:template>
+                                <Text text="{path: 'summaryModel>AgingBucket_31_60',
+                                    formatter: '.formatNumberIN'}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column width="10rem" >
+                            <Label text="61 Days to 90 Days" />
+                            <table:template>
+                                <Text text="{path: 'summaryModel>AgingBucket_61_90',
+                                    formatter: '.formatNumberIN'}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column width="10rem" >
+                            <Label text="91 Days to 120 Days" />
+                            <table:template>
+                                <Text text="{path: 'summaryModel>AgingBucket_91_120',
+                                    formatter: '.formatNumberIN'}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column width="10rem" >
+                            <Label text="121 Days to 150 Days" />
+                            <table:template>
+                                <Text text="{path: 'summaryModel>AgingBucket_121_150',
+                                    formatter: '.formatNumberIN'}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column width="10rem" >
+                            <Label text="151 Days to 180 Days" />
+                            <table:template>
+                                <Text text="{path: 'summaryModel>AgingBucket_151_180',
+                                    formatter: '.formatNumberIN'}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column width="10rem" >
+                            <Label text="Over 181 Days" />
+                            <table:template>
+                                <Text text="{path: 'summaryModel>AgingBucketover_181',
+                                    formatter: '.formatNumberIN'}" />
+                            </table:template>
+                        </table:Column>
+
+                    </table:columns>
+
+                    <table:footer>
+                        <Toolbar>
+                            <ToolbarSpacer />
+                            <Text id="idGrandTotal" text="Grand Total: 0" />
+                        </Toolbar>
+                    </table:footer>
+                    
+                </table:Table>
+            </VBox>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>
